@@ -1,0 +1,35 @@
+
+{
+  "name": "webstarter",
+  "displayName": "WebStarter",
+  "description": "Create basic web project structures in seconds.",
+  "version": "0.0.1",
+  "publisher": "loumarco",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "web",
+    "scaffold",
+    "starter",
+    "html",
+    "css",
+    "javascript"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./src/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "webstarter.createProject",
+        "title": "WebStarter: Create Web Project"
+      }
+    ]
+  }
+}

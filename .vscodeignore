@@ -1,0 +1,17 @@
+# Editor configuration (development only)
+.vscode/**
+
+# Git / OS metadata
+.git/**
+.gitignore
+.DS_Store
+Thumbs.db
+
+# Dependencies and test artifacts
+node_modules/**
+.vscode-test/**
+
+# Generated packages and temporary files
+*.vsix
+**/*.map
+**/*.tsbuildinfo
