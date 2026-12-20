@@ -51,6 +51,11 @@ async function createWebProject() {
                 label: '$(code) HTML + CSS + JS',
                 description: 'HTML + CSS + JavaScript',
                 value: 'js'
+            },
+            {
+                label: '$(atom) React',
+                description: 'Minimal React app (CDN)',
+                value: 'react'
             }
         ];
 
@@ -198,6 +203,40 @@ async function createWebProject() {
             );
         }
 
+        // React template
+        if (selectedTemplate.value === 'react') {
+
+            await fs.mkdir(path.join(projectPath, 'src', 'components'), {
+                recursive: true
+            });
+
+            htmlContent = createReactHTML(projectName);
+
+            await fs.writeFile(
+                path.join(projectPath, 'src', 'components', 'Header.jsx'),
+                createReactHeaderJSX(),
+                'utf8'
+            );
+
+            await fs.writeFile(
+                path.join(projectPath, 'src', 'components', 'Main.jsx'),
+                createReactMainJSX(),
+                'utf8'
+            );
+
+            await fs.writeFile(
+                path.join(projectPath, 'src', 'components', 'Footer.jsx'),
+                createReactFooterJSX(),
+                'utf8'
+            );
+
+            await fs.writeFile(
+                path.join(projectPath, 'src', 'App.jsx'),
+                createReactAppJSX(),
+                'utf8'
+            );
+        }
+
         // 7. Create index.html
         await fs.writeFile(
             path.join(projectPath, 'index.html'),
@@ -329,6 +368,115 @@ document.addEventListener('DOMContentLoaded', () => {
     console.log('WebStarter: project started successfully.');
 
 });
+`;
+}
+
+// Generate React index.html
+function createReactHTML(projectName) {
+
+    const title = escapeHTML(projectName.trim());
+
+    return `<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="React project created with WebStarter">
+    <title>${title}</title>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body>
+    <div id="app"></div>
+
+    <script type="text/babel" src="src/components/Header.jsx"></script>
+    <script type="text/babel" src="src/components/Main.jsx"></script>
+    <script type="text/babel" src="src/components/Footer.jsx"></script>
+    <script type="text/babel" src="src/App.jsx"></script>
+</body>
+</html>
+`;
+}
+
+// Generate React Header component
+function createReactHeaderJSX() {
+
+    return `// Header component
+
+window.WebStarter = window.WebStarter || {};
+
+WebStarter.Header = function Header({ title }) {
+
+    return (
+        <header>
+            <h1>{title}</h1>
+            <p>Project created with WebStarter.</p>
+        </header>
+    );
+};
+`;
+}
+
+// Generate React Main component
+function createReactMainJSX() {
+
+    return `// Main component
+
+window.WebStarter = window.WebStarter || {};
+
+WebStarter.Main = function Main() {
+
+    return (
+        <main id="main-content" tabIndex={-1}>
+            <section aria-labelledby="welcome-heading">
+                <h2 id="welcome-heading">Welcome</h2>
+                <p>Start building your React app here.</p>
+            </section>
+        </main>
+    );
+};
+`;
+}
+
+// Generate React Footer component
+function createReactFooterJSX() {
+
+    return `// Footer component
+
+window.WebStarter = window.WebStarter || {};
+
+WebStarter.Footer = function Footer() {
+
+    return (
+        <footer>
+            <p>Generated with WebStarter.</p>
+        </footer>
+    );
+};
+`;
+}
+
+// Generate React App component
+function createReactAppJSX() {
+
+    return `// App component
+
+function App() {
+
+    const { Header, Main, Footer } = window.WebStarter;
+
+    return (
+        <>
+            <a className="skip-link" href="#main-content">Skip to main content</a>
+            <Header title={document.title} />
+            <Main />
+            <Footer />
+        </>
+    );
+}
+
+ReactDOM.createRoot(document.getElementById('app')).render(<App />);
 `;
 }
 
