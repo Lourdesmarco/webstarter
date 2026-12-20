@@ -308,7 +308,6 @@ body {
 header,
 main,
 footer {
-    max-width: 60rem;
     margin-inline: auto;
     padding: 2rem 1rem;
 }

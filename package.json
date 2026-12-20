@@ -5,6 +5,7 @@
   "description": "Create basic web project structures in seconds.",
   "version": "0.0.1",
   "publisher": "loumarco",
+  "icon": "images/icon.png",
   "license": "MIT",
   "engines": {
     "vscode": "^1.85.0"
