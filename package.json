@@ -7,6 +7,14 @@
   "publisher": "loumarco",
   "icon": "images/icon.png",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Lourdesmarco/webstarter.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Lourdesmarco/webstarter/issues"
+  },
+  "homepage": "https://github.com/Lourdesmarco/webstarter#readme",
   "engines": {
     "vscode": "^1.85.0"
   },
